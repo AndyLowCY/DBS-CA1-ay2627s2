@@ -37,7 +37,7 @@ INSERT INTO public.review (id, member_id, product_id, sale_order_item_id, rating
 (1, 2, 1, 1, 5, 'Useful for my 500ml purposes.', '2025-01-06 18:00:00'),
 (2, 2, 5, 2, 5, 'Useful for my 600ml purposes.', '2025-01-06 18:30:00'),
 (3, 2, 11, 28, 4, 'Useful, but I would recommend the classic variant.', '2025-03-02 18:00:00'),
-(4, 3, 11, 50, 5, 'Family and I love it.', '2025-05-07 14:00:00');
+(4, 3, 11, 50, 5, 'The family and I love it.', '2025-05-07 14:00:00');
 
 INSERT INTO public.comment (id, member_id, review_id, comment_replied_id, comment_text, posted_on) VALUES
 (1, 3, 3, NULL, 'Why would you recommend the classic version over this?', '2025-05-07 14:10:00'),
