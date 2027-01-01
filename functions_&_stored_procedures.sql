@@ -12,7 +12,7 @@ CREATE TABLE public.review (
     sale_order_item_id INTEGER NOT NULL,
     rating INTEGER NOT NULL,
 	review_text VARCHAR(1000),
-	last_updated TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	updated_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
 	CONSTRAINT fk_review_member FOREIGN KEY (member_id) REFERENCES public.member(id),
 	CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES public.product(id),
     CONSTRAINT fk_review_sale_order_item FOREIGN KEY (sale_order_item_id) REFERENCES public.sale_order_item(id)
@@ -24,7 +24,7 @@ CREATE TABLE public.comment (
 	review_id INTEGER NOT NULL,
 	comment_replied_id INTEGER,
 	comment_text VARCHAR(1000) NOT NULL,
-	posted_on TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	posted_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
 	CONSTRAINT fk_comment_member FOREIGN KEY (member_id) REFERENCES public.member(id),
 	CONSTRAINT fk_comment_review FOREIGN KEY (review_id) REFERENCES public.review(id) ON DELETE CASCADE,
 	CONSTRAINT fk_comment_comment_replied FOREIGN KEY (comment_replied_id) REFERENCES public.comment(id)
@@ -33,13 +33,13 @@ CREATE TABLE public.comment (
 -- ============================================
 -- SEED NEW review AND comment TABLES 
 -- ============================================
-INSERT INTO public.review (id, member_id, product_id, sale_order_item_id, rating, review_text,	last_updated) VALUES
+INSERT INTO public.review (id, member_id, product_id, sale_order_item_id, rating, review_text, updated_at) VALUES
 (1, 2, 1, 1, 5, 'Useful for my 500ml purposes.', '2025-01-06 18:00:00'),
 (2, 2, 5, 2, 5, 'Useful for my 600ml purposes.', '2025-01-06 18:30:00'),
 (3, 2, 11, 28, 4, 'Useful, but I would recommend the classic variant.', '2025-03-02 18:00:00'),
 (4, 3, 11, 50, 5, 'The family and I love it.', '2025-05-07 14:00:00');
 
-INSERT INTO public.comment (id, member_id, review_id, comment_replied_id, comment_text, posted_on) VALUES
+INSERT INTO public.comment (id, member_id, review_id, comment_replied_id, comment_text, posted_at) VALUES
 (1, 3, 3, NULL, 'Why would you recommend the classic version over this?', '2025-05-07 14:10:00'),
 (2, 2, 3, 1, 'I just think the black version is more boring.', '2025-05-07 14:20:00'),
 (3, 3, 3, 2, 'Fair enough.', '2025-05-07 14:30:00');
